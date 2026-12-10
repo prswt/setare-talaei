@@ -1,0 +1,16 @@
+/* Popups section. */
+.popup {
+  position: fixed; z-index: 70; left: 50%; top: 50%; width: min(380px, calc(100vw - 32px)); padding: 88px 28px 28px;
+  background: var(--paper); border-radius: var(--r-l); text-align: center; display: grid; gap: 10px;
+  box-shadow: 0 40px 90px rgba(7,11,34,.45); transform: translate(-50%, -44%) scale(.96); opacity: 0; transition: transform .5s var(--spring), opacity .3s;
+}
+.popup.is-open { transform: translate(-50%, -50%); opacity: 1; }
+.popup__x { position: absolute; top: 10px; left: 10px; }
+.popup__rug { position: absolute; top: -70px; left: 50%; width: 104px; transform: translateX(-50%); filter: drop-shadow(0 18px 18px rgba(0,0,0,.3)); }
+.popup__kicker { font-size: 14px; color: var(--ink-2); }
+.popup h2 { font-size: 52px; color: var(--lacquer); }
+.popup--exit { padding-top: 32px; }
+.popup--exit h2 { font-size: 34px; color: var(--ink); }
+.popup p { color: var(--ink-2); font-size: 14.5px; }
+.popup__form { display: grid; gap: 8px; margin-top: 8px; }
+.code-box { font: 700 26px/1 var(--ui); letter-spacing: 2px; padding: 14px; border: 1.5px dashed var(--gold); border-radius: 14px; background: rgba(212,168,75,.08); direction: ltr; }

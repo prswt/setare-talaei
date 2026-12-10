@@ -1,0 +1,19 @@
+/* Phone tab bar and the floating advisor button. */
+.tabbar {
+  position: fixed; z-index: 35; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom));
+  display: none; justify-content: space-around; padding: 6px; border-radius: 24px;
+  background: rgba(250,246,238,.7); color: var(--ink); border-color: rgba(23,26,51,.08);
+}
+.tabbar { opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.is-entered .tabbar { opacity: 1; pointer-events: auto; transform: none; }
+.tabbar a, .tabbar button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 56px; min-height: 48px; justify-content: center; font-size: 11px; border-radius: 16px; }
+.tabbar svg { width: 22px; height: 22px; }
+.tabbar .badge { top: 2px; left: 10px; }
+.fab {
+  position: fixed; z-index: 34; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 52px; padding: 0 20px 0 18px; border-radius: 999px; color: var(--paper); font-weight: 500;
+  opacity: 0; transform: translateY(16px) scale(.96); pointer-events: none; transition: opacity .6s var(--ease), transform .6s var(--spring);
+}
+.fab svg { color: var(--gold); }
+.is-entered .fab { opacity: 1; transform: none; pointer-events: auto; }
+.fab:hover { transform: scale(1.04); }

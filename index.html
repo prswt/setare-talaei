@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400..700&family=Vazirmatn:wght@300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
@@ -26,7 +26,6 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/></symbol>
-    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></symbol>
     <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3z M14 9.5h4l3 3.2v2.8h-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
     <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -50,7 +49,7 @@
 
 <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 
-<!-- ============ HERO: night desert ============ -->
+<!-- ============ HERO: night desert  (css/layout/hero.css, js/sections/hero.js, js/sky.js) ============ -->
 <section class="hero" id="hero" aria-label="ستاره طلایی">
   <div class="hero__sky">
     <canvas class="hero__gl" id="hero-gl" aria-hidden="true"></canvas>
@@ -65,7 +64,7 @@
   <div class="hero__cue" aria-hidden="true"><span></span></div>
 </section>
 
-<!-- ============ glass navigation (control layer) ============ -->
+<!-- ============ glass navigation  (css/layout/nav.css, js/layout/search.js) ============ -->
 <header class="nav" id="nav">
   <div class="nav__bar glass">
     <a class="nav__brand" href="#hero" aria-label="ستاره طلایی، صفحه اصلی"><svg class="nav__logo"><use href="#i-logo"/></svg><span>ستاره طلایی</span></a>
@@ -93,13 +92,13 @@
 
 <main id="main" class="sheet">
 
-  <!-- announcement: timed campaign -->
+  <!-- announcement: timed campaign  (css/layout/sheet.css, js/sections/countdown.js) -->
   <div class="announce" id="announce">
     <span>حراج پاییزه تا پایان هفته؛ تا ۳۰٪ تخفیف روی کلکسیون‌های منتخب</span>
     <span class="announce__timer" data-countdown="campaign"></span>
   </div>
 
-  <!-- layer 2: banners -->
+  <!-- layer 2: banners  (css/sections/promo.css, js/sections/promo.js) -->
   <section class="promo wrap" id="promo" aria-label="پیشنهادهای ویژه">
     <div class="promo__track" id="promo-track">
       <article class="slide slide--night is-active" data-slide="0">
@@ -140,7 +139,7 @@
     </div>
   </section>
 
-  <!-- layer 3: services -->
+  <!-- layer 3: services  (css/sections/services.css) -->
   <section class="services wrap" aria-label="خدمات">
     <button class="service" type="button" data-go="room"><svg><use href="#i-room"/></svg><span><b>دیدن در فضای خانه</b><small>فرش را روی کف اتاق خودتان ببینید</small></span></button>
     <button class="service" type="button" data-open="chat"><svg><use href="#i-spark"/></svg><span><b>مشاوره هوشمند</b><small>بگویید اتاقتان چطور است، پیشنهاد بگیرید</small></span></button>
@@ -148,7 +147,7 @@
     <button class="service" type="button" data-go="pay"><svg><use href="#i-card"/></svg><span><b>پرداخت اقساطی</b><small>چهار قسط، بدون ضامن</small></span></button>
   </section>
 
-  <!-- timed offers -->
+  <!-- timed offers  (css/sections/deals.css, js/sections/rails.js) -->
   <section class="deals wrap" id="deals" aria-labelledby="deals-h">
     <div class="sec-head">
       <h2 id="deals-h">پیشنهادهای امروز</h2>
@@ -157,7 +156,7 @@
     <div class="rail" id="deals-rail"></div>
   </section>
 
-  <!-- layer 4: category sliders -->
+  <!-- layer 4: category sliders  (css/sections/collections.css, js/sections/rails.js) -->
   <section class="collections wrap" id="collections" aria-labelledby="col-h">
     <div class="sec-head">
       <h2 id="col-h">بر اساس دسته</h2>
@@ -176,7 +175,7 @@
     </div>
   </section>
 
-  <!-- layer 5: bestsellers -->
+  <!-- layer 5: bestsellers  (js/sections/rails.js) -->
   <section class="best wrap" id="best" aria-labelledby="best-h">
     <div class="sec-head">
       <h2 id="best-h">پرفروش‌ترین‌های این ماه</h2>
@@ -185,7 +184,7 @@
     <div class="rail rail--ranked" id="best-rail"></div>
   </section>
 
-  <!-- catalogue with rug-specific filters -->
+  <!-- catalogue with rug-specific filters  (css/sections/shop.css, js/sections/shop.js) -->
   <section class="shop wrap" id="shop" aria-labelledby="shop-h">
     <div class="sec-head">
       <h2 id="shop-h">همه فرش‌ها</h2>
@@ -221,7 +220,7 @@
     </div>
   </section>
 
-  <!-- knot density, explained by touch -->
+  <!-- knot density, explained by touch  (css/sections/density.css, js/sections/density.js) -->
   <section class="density wrap" id="density" aria-labelledby="den-h">
     <div class="density__text">
       <h2 id="den-h">شانه را با چشم خودتان ببینید</h2>
@@ -240,7 +239,7 @@
     <div class="density__lens"><canvas id="den-canvas" width="440" height="440" aria-label="نمای بزرگ‌شده گره‌های فرش"></canvas></div>
   </section>
 
-  <!-- see it in your room -->
+  <!-- see it in your room  (css/sections/room.css, js/sections/room.js) -->
   <section class="room night" id="room" aria-labelledby="room-h">
     <div class="wrap">
       <div class="sec-head sec-head--light">
@@ -335,14 +334,13 @@
           </div>
           <div class="room__actions" data-for="demo photo">
             <button class="btn btn--gold" type="button" id="room-buy">مشاهده و خرید</button>
-            <button class="btn btn--ghost-light" type="button" id="room-ar"><svg><use href="#i-cube"/></svg>سه‌بعدی و AR</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- AI advisor -->
+  <!-- AI advisor  (css/sections/advisor.css, css/components/chat.css, js/sections/advisor.js) -->
   <section class="advisor wrap" id="advisor" aria-labelledby="adv-h">
     <div class="advisor__text">
       <h2 id="adv-h">مشاوری که هیچ‌وقت خسته نمی‌شود</h2>
@@ -357,7 +355,7 @@
     <div class="chat chat--inline" id="chat-inline" aria-live="polite"></div>
   </section>
 
-  <!-- loyalty club + wallet -->
+  <!-- loyalty club + wallet  (css/sections/club.css, css/components/wallet-card.css, js/sections/club.js) -->
   <section class="club night" id="club" aria-labelledby="club-h">
     <canvas class="club__sky" id="club-sky" aria-hidden="true"></canvas>
     <div class="wrap club__in">
@@ -387,7 +385,7 @@
     </div>
   </section>
 
-  <!-- payments & delivery -->
+  <!-- payments & delivery  (css/sections/pay.css) -->
   <section class="pay wrap" id="pay" aria-labelledby="pay-h">
     <div class="sec-head"><h2 id="pay-h">پرداخت و ارسال، بدون دردسر</h2></div>
     <div class="pay__grid">
@@ -400,25 +398,7 @@
     </div>
   </section>
 
-  <!-- trade & organisations -->
-  <section class="trade wrap" id="trade" aria-labelledby="trade-h">
-    <div class="trade__card">
-      <h2 id="trade-h">نمایندگی‌ها و خرید عمده</h2>
-      <p>برای هتل‌ها، ادارات، مساجد و فروشگاه‌های نماینده: قیمت عمده، سفارش انبوه و پیگیری لحظه‌ای سفارش در پنل اختصاصی.</p>
-      <form class="trade__form" id="trade-form">
-        <label><span class="sr">نام مجموعه</span><input required placeholder="نام مجموعه"></label>
-        <label><span class="sr">شماره موبایل</span><input required inputmode="numeric" placeholder="شماره موبایل" class="ltr-input"></label>
-        <button class="btn btn--navy" type="submit">درخواست تماس</button>
-      </form>
-    </div>
-    <div class="trade__card trade__card--alt">
-      <h2>پرتال سازمانی</h2>
-      <p>اطلاعیه‌ها، تیکت‌های داخلی و داشبورد فروش برای همکاران ستاره طلایی و شرکت مادر، در یک جا.</p>
-      <a class="btn btn--ghost" href="admin.html">ورود به پنل مدیریت (نمونه)</a>
-    </div>
-  </section>
-
-  <!-- journal -->
+  <!-- journal  (css/sections/journal.css, js/sections/journal.js) -->
   <section class="journal wrap" id="journal" aria-labelledby="jr-h">
     <div class="sec-head"><h2 id="jr-h">راهنمای خرید و نگهداری</h2></div>
     <div class="journal__grid">
@@ -428,6 +408,7 @@
     </div>
   </section>
 
+  <!-- footer  (css/layout/footer.css, js/layout/footer.js) -->
   <footer class="footer">
     <div class="wrap footer__in">
       <div class="footer__brand">
@@ -436,7 +417,7 @@
       </div>
       <nav class="footer__links" aria-label="پیوندهای پایین صفحه">
         <div><b>فروشگاه</b><a href="#shop" data-cat="farsh">فرش</a><a href="#shop" data-cat="kenare">کناره</a><a href="#shop" data-cat="padari">پادری</a><a href="#shop" data-cat="rufarshi">روفرشی</a><a href="#shop" data-cat="gelim">گلیم</a></div>
-        <div><b>خدمات</b><a href="#room">دیدن در فضا</a><a href="#advisor">مشاور هوشمند</a><a href="#club">باشگاه مشتریان</a><a href="#trade">خرید عمده</a></div>
+        <div><b>خدمات</b><a href="#room">دیدن در فضا</a><a href="#advisor">مشاور هوشمند</a><a href="#club">باشگاه مشتریان</a></div>
         <div><b>پشتیبانی</b><a href="#pay">شرایط ارسال</a><a href="#pay">بازگشت کالا</a><a href="#" data-open="account" data-tab="orders">پیگیری سفارش</a><a href="admin.html">پنل مدیریت</a></div>
       </nav>
       <form class="footer__news" id="news-form">
@@ -448,7 +429,7 @@
   </footer>
 </main>
 
-<!-- mobile tab bar (glass control layer) -->
+<!-- mobile tab bar  (css/layout/mobile-nav.css) -->
 <nav class="tabbar glass" aria-label="ناوبری اصلی">
   <a href="#promo"><svg><use href="#i-home"/></svg><span>خانه</span></a>
   <a href="#shop"><svg><use href="#i-grid"/></svg><span>فروشگاه</span></a>
@@ -457,13 +438,13 @@
   <button type="button" data-open="account"><svg><use href="#i-user"/></svg><span>حساب</span></button>
 </nav>
 
-<!-- floating advisor button -->
+<!-- floating advisor button  (css/layout/mobile-nav.css) -->
 <button class="fab glass" type="button" data-open="chat" aria-label="مشاور هوشمند"><svg><use href="#i-spark"/></svg><span>مشاور</span></button>
 
-<!-- compare tray -->
+<!-- compare tray  (css/overlays/compare.css, js/overlays/compare.js) -->
 <div class="compare-tray glass" id="compare-tray" hidden></div>
 
-<!-- overlays -->
+<!-- overlays: product sheet, cart, wishlist, login, checkout, account, compare, chat, popups  (css/overlays/*, js/overlays/*, js/core/overlays.js) -->
 <div class="scrim" id="scrim" hidden></div>
 
 <div class="modal product-sheet" id="product" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden></div>
@@ -507,9 +488,33 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
+<!-- engines: rug loom, catalogue data, night sky -->
 <script src="js/rugs.js"></script>
 <script src="js/data.js"></script>
 <script src="js/sky.js"></script>
-<script src="js/app.js"></script>
+<!-- components: each file only defines itself; js/main.js starts them in order -->
+<script src="js/core/app.js"></script>
+<script src="js/core/overlays.js"></script>
+<script src="js/components/product-card.js"></script>
+<script src="js/layout/search.js"></script>
+<script src="js/layout/footer.js"></script>
+<script src="js/sections/hero.js"></script>
+<script src="js/sections/countdown.js"></script>
+<script src="js/sections/promo.js"></script>
+<script src="js/sections/rails.js"></script>
+<script src="js/sections/shop.js"></script>
+<script src="js/sections/density.js"></script>
+<script src="js/sections/room.js"></script>
+<script src="js/sections/advisor.js"></script>
+<script src="js/sections/club.js"></script>
+<script src="js/sections/journal.js"></script>
+<script src="js/overlays/product-sheet.js"></script>
+<script src="js/overlays/cart.js"></script>
+<script src="js/overlays/compare.js"></script>
+<script src="js/overlays/auth.js"></script>
+<script src="js/overlays/checkout.js"></script>
+<script src="js/overlays/account.js"></script>
+<script src="js/overlays/popups.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

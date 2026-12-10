@@ -1,0 +1,5 @@
+/* Segmented control (sliding pill tabs). */
+.seg { position: relative; display: inline-flex; padding: 4px; border-radius: 14px; background: rgba(23, 26, 51, .06); }
+.seg button { position: relative; z-index: 1; min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); transition: color .25s; }
+.seg button.is-active { color: var(--ink); }
+.seg__pill { position: absolute; top: 4px; bottom: 4px; border-radius: 10px; background: var(--paper); box-shadow: 0 2px 8px rgba(23, 26, 51, .1); transition: left .4s var(--spring), width .4s var(--spring); }

@@ -1,0 +1,65 @@
+/* Night section background, and the room visualizer (sample room, photo mode, size finder). */
+.night { position: relative; background: radial-gradient(ellipse at 70% 0%, #1d2557 0%, var(--night) 60%); color: var(--paper); margin-top: 64px; }
+.room { padding: 72px 0; }
+.room__layout { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+.room__stage { position: relative; aspect-ratio: 16 / 10.5; border-radius: var(--r-l); overflow: hidden; background: #1a1d33; }
+.scene { position: absolute; inset: 0; --sofa: #8d9097; }
+.scene__wall { position: absolute; inset: 0 0 42% 0; background: linear-gradient(180deg, #e9e0d0 0%, #ddd1bc 100%); }
+.scene__wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #f3ece0; box-shadow: 0 -1px 0 rgba(0,0,0,.06); }
+.scene__window { position: absolute; top: 12%; right: 9%; width: 22%; aspect-ratio: 22 / 15; border: 8px solid #f6f0e4; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 6px 16px rgba(0,0,0,.08); overflow: hidden; }
+.scene__window canvas { width: 100%; height: 100%; display: block; }
+.scene__window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 49%, #f6f0e4 49% 51%, transparent 51%); }
+.scene__frame { position: absolute; top: 16%; left: 14%; width: 15%; aspect-ratio: 4 / 5; background: linear-gradient(135deg, #c9a14f, #8a6420); padding: 6px; border-radius: 3px; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.scene__frame::after { content: ""; display: block; width: 100%; height: 100%; background: radial-gradient(circle at 50% 60%, #f4e3b8 0 12%, transparent 13%), linear-gradient(#1b2148, #3a3f6e); }
+.scene__floor-wrap { position: absolute; inset: 58% 0 0 0; perspective: 1100px; perspective-origin: 50% -40%; overflow: hidden; }
+.scene__floor {
+  position: absolute; left: -60%; width: 220%; top: 0; height: 330%; transform-origin: 50% 0; transform: rotateX(74deg);
+  transform-style: preserve-3d;
+  --plank: #c49a6c; --plank-2: #b88c5f; --gap: #8f6a45;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 118px, var(--gap) 118px 120px),
+    repeating-linear-gradient(0deg, transparent 0 380px, rgba(0,0,0,.12) 380px 382px),
+    linear-gradient(90deg, var(--plank) 0%, var(--plank-2) 20%, var(--plank) 45%, var(--plank-2) 70%, var(--plank) 100%);
+  background-size: 100% 100%, 240px 100%, 360px 100%;
+}
+.scene__floor[data-floor=walnut] { --plank: #6e4b33; --plank-2: #5f3f2a; --gap: #3b271a; }
+.scene__floor[data-floor=stone] { background: repeating-linear-gradient(90deg, transparent 0 238px, #b9b2a6 238px 240px), repeating-linear-gradient(0deg, transparent 0 238px, #b9b2a6 238px 240px), linear-gradient(135deg, #e6e1d8, #d8d2c6); }
+.scene__floor::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.18), transparent 20%, transparent 70%, rgba(0,0,0,.25)); pointer-events: none; }
+.scene__rug {
+  position: absolute; left: 50%; top: calc(var(--rug-top, 9%)); width: var(--rug-w, 400px); max-width: none;
+  transform: translateX(-50%) rotate(var(--rug-rot, 0deg)); transform-origin: 50% 50%;
+  filter: drop-shadow(0 6px 4px rgba(0,0,0,.28)); transition: width .6s var(--ease), transform .6s var(--ease);
+}
+.scene svg { height: auto; }
+.scene__sofa { position: absolute; left: 50%; bottom: 36.5%; width: 36%; transform: translateX(-50%); filter: drop-shadow(0 12px 10px rgba(0,0,0,.22)); }
+.sofa-back { fill: var(--sofa); }
+.sofa-arm { fill: color-mix(in srgb, var(--sofa) 88%, #000); }
+.sofa-seat { fill: color-mix(in srgb, var(--sofa) 92%, #fff); }
+.sofa-cushion { fill: color-mix(in srgb, var(--sofa) 70%, #f3e6c8); }
+.sofa-leg { fill: #3a2a1d; }
+.scene__plant { position: absolute; bottom: 37.5%; right: 9%; width: 6.5%; filter: drop-shadow(0 8px 8px rgba(0,0,0,.2)); }
+.scene__lamp { position: absolute; bottom: 38%; left: 12%; width: 4.6%; filter: drop-shadow(0 8px 8px rgba(0,0,0,.18)); }
+.photo-stage, .size-stage { position: absolute; inset: 0; background: #12162e; }
+.photo-stage img#photo-bg { width: 100%; height: 100%; object-fit: cover; }
+.photo-empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; color: rgba(239,231,216,.8); max-width: 420px; margin: auto; }
+.photo-empty svg { width: 40px; height: 40px; color: var(--gold-soft); }
+.photo-rug { position: absolute; left: 50%; top: 60%; width: 42%; cursor: grab; touch-action: none; transform-style: preserve-3d; }
+.photo-rug:active { cursor: grabbing; }
+.photo-rug img { width: 100%; filter: drop-shadow(0 8px 6px rgba(0,0,0,.35)); pointer-events: none; }
+.size-stage { display: grid; place-items: center; padding: 24px; }
+.size-stage svg { width: 100%; height: 100%; }
+.room__panel { border-radius: var(--r-l); padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.room__group[hidden], .room__actions[hidden] { display: none; }
+.room__label { font-size: 13px; color: rgba(239,231,216,.65); margin-bottom: 8px; }
+.room__rugs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.room__rugs button { aspect-ratio: 2 / 3; border-radius: 10px; padding: 4px; background: rgba(255,255,255,.04); border: 1px solid transparent; transition: border-color .2s, background-color .2s; }
+.room__rugs button.is-on { border-color: var(--gold); background: rgba(212,168,75,.12); }
+.room__rugs img { width: 100%; height: 100%; object-fit: contain; }
+.room__actions { display: grid; gap: 8px; margin-top: auto; }
+.slider { display: grid; gap: 2px; font-size: 13px; color: rgba(239,231,216,.8); margin-bottom: 6px; }
+.size-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.size-inputs label { display: grid; gap: 4px; font-size: 13px; color: rgba(239,231,216,.8); }
+.size-inputs input { background: rgba(255,255,255,.08); border-color: var(--line-light); color: var(--paper); }
+.size-result { margin-top: 6px; padding: 14px; border-radius: var(--r-s); background: rgba(212,168,75,.12); border: 1px solid rgba(212,168,75,.3); font-size: 14px; line-height: 1.7; }
+.size-result b { color: var(--gold-soft); font-size: 22px; font-family: var(--display); display: block; }
+.size-result .btn { margin-top: 10px; }

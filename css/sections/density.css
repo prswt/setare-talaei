@@ -1,0 +1,15 @@
+/* Density section. */
+.density { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 96px; padding-bottom: 32px; }
+.density__text h2 { font-size: clamp(34px, 4.2vw, 52px); margin-bottom: 14px; }
+.density__text > p { color: var(--ink-2); max-width: 52ch; }
+.density__ctrl { margin: 28px 0 8px; max-width: 420px; }
+.density__ticks { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); padding: 0 4px; }
+.density__facts { display: flex; gap: 32px; margin: 20px 0 28px; }
+.density__facts div { display: flex; flex-direction: column-reverse; }
+.density__facts dt { font-size: 13px; color: var(--ink-2); }
+.density__facts dd { margin: 0; font: 700 40px/1.1 var(--display); color: var(--navy); font-variant-numeric: tabular-nums; }
+.density__lens { display: grid; place-items: center; }
+.density__lens canvas {
+  width: min(440px, 100%); aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 0 0 0 10px var(--paper), 0 0 0 11px var(--line), 0 30px 60px rgba(60, 40, 10, .22);
+}

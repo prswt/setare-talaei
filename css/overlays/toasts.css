@@ -1,0 +1,7 @@
+/* Toasts and the fly-to-cart animation. */
+.toasts { position: fixed; z-index: 80; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 16px; background: rgba(16,20,48,.88); color: var(--paper); font-size: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.25); animation: toast .45s var(--spring); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.toast svg { width: 18px; height: 18px; color: var(--gold); }
+.toast.is-out { opacity: 0; transform: translateY(8px); transition: all .3s; }
+@keyframes toast { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+.fly { position: fixed; z-index: 90; width: 60px; pointer-events: none; transition: transform .8s cubic-bezier(.5, -0.3, .7, 1), opacity .8s; filter: drop-shadow(0 8px 10px rgba(0,0,0,.3)); }

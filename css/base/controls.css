@@ -1,0 +1,44 @@
+/* Buttons, icon buttons, badges and form inputs. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 14px;
+  font-weight: 600; font-size: 15px; white-space: nowrap;
+  transition: transform .25s var(--ease), background-color .2s, box-shadow .25s, color .2s;
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 20px; height: 20px; }
+.btn--gold { background: var(--gold); color: var(--night); box-shadow: 0 6px 20px rgba(212, 168, 75, .28); }
+.btn--gold:hover { background: #ddb45a; }
+.btn--navy { background: var(--navy); color: var(--paper); }
+.btn--navy:hover { background: var(--navy-2); }
+.btn--light { background: var(--paper); color: var(--ink); }
+.btn--ghost { border: 1px solid var(--line); background: rgba(255, 255, 255, .5); }
+.btn--ghost:hover { background: #fff; }
+.btn--ghost-light { border: 1px solid rgba(255, 255, 255, .22); color: var(--paper); }
+.btn--ghost-light:hover { background: rgba(255, 255, 255, .08); }
+.btn--small { min-height: 44px; padding: 0 16px; font-size: 14px; border-radius: 12px; }
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.link { color: var(--gold-ink); font-size: 14px; font-weight: 500; }
+.icon-btn {
+  position: relative; display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 12px; transition: background-color .2s;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, .1); }
+.icon-btn--small { width: 44px; height: 44px; }
+.badge {
+  position: absolute; top: 4px; left: 4px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--gold); color: var(--night);
+  font: 700 11px/18px var(--ui); text-align: center; transform: scale(0); transition: transform .3s var(--spring);
+}
+.badge.is-on { transform: scale(1); }
+.badge.bump { animation: bump .45s var(--spring); }
+@keyframes bump { 40% { transform: scale(1.35); } }
+input[type=text], input[type=search], input[type=number], input[type=tel], input:not([type]), select {
+  height: 48px; padding: 0 14px; border-radius: var(--r-s);
+  border: 1px solid var(--line); background: #fff; outline: none; width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212, 168, 75, .18); }
+input[type=range] { width: 100%; accent-color: var(--gold); height: 28px; }
+.select select { width: auto; padding-left: 36px; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23171a33' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left 10px center / 18px; }

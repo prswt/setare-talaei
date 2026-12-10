@@ -1,0 +1,5 @@
+/* Collections section. */
+.collections, .best, .shop { padding-top: 64px; }
+.seg--dark { background: rgba(255, 255, 255, .08); }
+.seg--dark button { color: rgba(239, 231, 216, .7); }
+.seg--dark button.is-active { color: var(--ink); }

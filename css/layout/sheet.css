@@ -1,0 +1,16 @@
+/* The content sheet that rises over the hero, the announcement bar and section headings. */
+.sheet {
+  position: relative; z-index: 2; background: var(--sand);
+  border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: 0 -30px 60px rgba(2, 3, 10, .45);
+}
+.announce {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; padding: 16px 24px 0;
+  font-size: 14px; color: var(--ink-2); text-align: center;
+}
+.announce__timer { font-weight: 700; color: var(--lacquer); font-variant-numeric: tabular-nums; }
+section { scroll-margin-top: 90px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+.sec-head h2 { font-size: clamp(34px, 4.2vw, 52px); }
+.sec-sub { color: var(--ink-2); font-size: 15px; width: 100%; margin-top: -8px; }
+.sec-head--light h2 { color: var(--paper); }
+.sec-head--light .sec-sub { color: rgba(239, 231, 216, .7); }

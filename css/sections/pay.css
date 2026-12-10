@@ -1,0 +1,8 @@
+/* Pay section. */
+.pay { padding-top: 88px; }
+.pay__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.pay__item { padding: 24px 0 24px 24px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+.pay__item:not(:nth-child(3n+1)) { padding-right: 24px; border-right: 1px solid var(--line); }
+.pay__item svg { grid-row: span 2; width: 26px; height: 26px; color: var(--gold-ink); margin-top: 3px; }
+.pay__item b { font-size: 16px; font-weight: 600; }
+.pay__item p { font-size: 14px; color: var(--ink-2); line-height: 1.7; }

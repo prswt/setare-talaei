@@ -1,0 +1,4 @@
+/* Deals section. */
+.deals { padding-top: 64px; }
+.deals__clock { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); }
+.deals__clock b { font: 700 20px/1 var(--ui); color: var(--lacquer); font-variant-numeric: tabular-nums; background: #fff; padding: 10px 14px; border-radius: 12px; }

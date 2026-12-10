@@ -1,0 +1,48 @@
+/* Design tokens (colour, radius, type, motion), reset and small utilities. */
+:root {
+  --night: #070b22;
+  --night-2: #0f1538;
+  --navy: #1b2148;
+  --navy-2: #2a3166;
+  --gold: #d4a84b;
+  --gold-soft: #ecd093;
+  --gold-ink: #8a6420;
+  --sand: #efe7d8;
+  --sand-2: #e4d8c2;
+  --paper: #faf6ee;
+  --ink: #171a33;
+  --ink-2: #4f546d;
+  --ink-3: #868aa0;
+  --lacquer: #a2342b;
+  --jade: #2f5e57;
+  --line: rgba(23, 26, 51, .12);
+  --line-light: rgba(255, 255, 255, .14);
+  --r-xs: 8px; --r-s: 12px; --r-m: 18px; --r-l: 28px;
+  --display: 'Markazi Text', 'Vazirmatn', serif;
+  --ui: 'Vazirmatn', system-ui, sans-serif;
+  --nav-h: 64px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.4, .5, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--night); color: var(--ink);
+  font: 400 16px/1.75 var(--ui); font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: 0; }
+p { margin: 0; }
+svg { width: 22px; height: 22px; flex: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ltr-input { direction: ltr; text-align: right; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.skip-link { position: fixed; top: -60px; right: 16px; z-index: 100; background: var(--gold); color: var(--night); padding: 8px 16px; border-radius: 10px; }
+.skip-link:focus { top: 12px; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 24px; }

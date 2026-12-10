@@ -1,0 +1,14 @@
+/* Compare tray and the compare table modal. */
+.compare-tray {
+  position: fixed; z-index: 33; right: 50%; transform: translateX(50%); bottom: 24px; display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 12px; border-radius: 20px; color: var(--paper);
+}
+.compare-tray img { width: 34px; height: 50px; object-fit: contain; }
+.compare-tray .ct-slot { width: 40px; height: 54px; border-radius: 8px; border: 1px dashed rgba(255,255,255,.25); display: grid; place-items: center; }
+.compare-tray span { font-size: 13px; padding-inline: 6px; }
+.cmp { padding: 32px; }
+.cmp table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+.cmp th, .cmp td { padding: 12px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+.cmp th { text-align: right; color: var(--ink-2); font-weight: 500; width: 140px; }
+.cmp td img { height: 140px; margin: 0 auto; filter: drop-shadow(0 8px 8px rgba(0,0,0,.18)); }
+.cmp .best-val { color: var(--jade); font-weight: 700; }
