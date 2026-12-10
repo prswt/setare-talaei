@@ -27,8 +27,10 @@
     $('#popup-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const m = normMobile($('input', e.target).value);
-      if (!/^09\d{9}$/.test(m)) { toast('شماره موبایل را درست وارد کنید', 'close'); return; }
-      e.target.outerHTML = `<div class="code-box">STAR15</div><p>کد برای ${fa(m)} پیامک شد. در سبد خرید واردش کنید؛ تا پایان هفته اعتبار دارد.</p><button class="btn btn--navy" type="button" data-close>شروع خرید</button>`;
+      if (!App.isMobile(m)) { toast('شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود', 'close'); $('input', e.target).focus(); return; }
+      // nothing is sent in the prototype, so the code is shown here and the text says so
+      e.target.outerHTML = `<div class="code-box">STAR15</div><p>کد تخفیف شما همین است؛ در سبد خرید واردش کنید. <small class="muted">(نسخه نمایشی: پیامکی به ${fa(m)} ارسال نمی‌شود.)</small></p><button class="btn btn--navy" type="button" data-close>شروع خرید</button>`;
+      const box = $('#popup-welcome .btn[data-close]'); if (box) box.focus();
     });
     document.addEventListener('mouseout', (e) => {
       if (e.relatedTarget || e.clientY > 0 || !App.isEntered() || innerWidth < 820 || ss('st-exit') || !canPopup()) return;

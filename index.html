@@ -364,7 +364,7 @@
         <p class="sec-sub">با هر خرید ستاره جمع کنید. هر صد هزار تومان یک ستاره.</p>
       </div>
       <ol class="tiers">
-        <li class="tier"><span class="tier__name">سهیل</span><span class="tier__range">از اولین خرید</span><ul><li>کد تخفیف تولد</li><li>اطلاع زودتر از حراج‌ها</li></ul></li>
+        <li class="tier"><span class="tier__name">سهیل</span><span class="tier__range">از اولین خرید</span><ul><li>کد تخفیف خوش‌آمد</li><li>اطلاع زودتر از حراج‌ها</li></ul></li>
         <li class="tier"><span class="tier__name">پروین</span><span class="tier__range">از ۲۰۰ ستاره</span><ul><li>ارسال رایگان همه سفارش‌ها</li><li>۵٪ اعتبار برگشتی به کیف پول</li></ul></li>
         <li class="tier tier--gold"><span class="tier__name">ستاره طلایی</span><span class="tier__range">از ۸۰۰ ستاره</span><ul><li>یک شست‌وشوی رایگان فرش در سال</li><li>۸٪ اعتبار برگشتی و پشتیبانی اختصاصی</li></ul></li>
       </ol>
@@ -392,7 +392,7 @@
       <div class="pay__item"><svg><use href="#i-card"/></svg><b>درگاه مستقیم بانکی</b><p>درگاه شاپرکی اختصاصی؛ مبلغ مستقیم به حساب ستاره طلایی واریز می‌شود.</p></div>
       <div class="pay__item"><svg><use href="#i-wallet"/></svg><b>کیف پول</b><p>بخشی از مبلغ را از کیف پول و بقیه را از درگاه بپردازید.</p></div>
       <div class="pay__item"><svg><use href="#i-spark"/></svg><b>اقساط اسنپ‌پی و دی‌جی‌پی</b><p>چهار قسط ماهانه؛ قسط اول هنگام خرید، بقیه طی سه ماه.</p></div>
-      <div class="pay__item"><svg><use href="#i-truck"/></svg><b>ارسال به سراسر ایران</b><p>ارسال رایگان برای خریدهای بالای ۵ میلیون تومان، با پیامک لحظه‌به‌لحظه.</p></div>
+      <div class="pay__item"><svg><use href="#i-truck"/></svg><b>ارسال به سراسر ایران</b><p>ارسال رایگان برای اولین سفارش و خریدهای بالای ۵ میلیون تومان، با پیگیری مرحله‌به‌مرحله در حساب کاربری.</p></div>
       <div class="pay__item"><svg><use href="#i-return"/></svg><b>هفت روز فرصت بازگشت</b><p>اگر فرش در خانه به دل‌تان ننشست، پس بفرستید؛ مبلغ همان روز به کیف پول برمی‌گردد.</p></div>
       <div class="pay__item"><svg><use href="#i-user"/></svg><b>ورود فقط با موبایل</b><p>نه رمز، نه فرم طولانی. نشانی را فقط هنگام اولین خرید می‌پرسیم.</p></div>
     </div>
@@ -471,7 +471,7 @@
   <img class="popup__rug" alt="" data-rug="st100" data-w="160">
   <p class="popup__kicker">هدیه اولین خرید</p>
   <h2 id="pw-h">۱۵٪ تخفیف</h2>
-  <p>شماره موبایل‌تان را بنویسید تا کد تخفیف پیامک شود.</p>
+  <p>شماره موبایل‌تان را بنویسید تا کد تخفیف اولین خرید را بگیرید.</p>
   <form id="popup-form" class="popup__form">
     <input required inputmode="numeric" maxlength="13" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" aria-label="شماره موبایل" class="ltr-input">
     <button class="btn btn--navy" type="submit">دریافت کد تخفیف</button>
@@ -494,6 +494,9 @@
 <script src="js/sky.js"></script>
 <!-- components: each file only defines itself; js/main.js starts them in order -->
 <script src="js/core/app.js"></script>
+<script src="js/services/mock-backend.js"></script>
+<script src="js/services/api.js"></script>
+<script src="js/core/store.js"></script>
 <script src="js/core/overlays.js"></script>
 <script src="js/components/product-card.js"></script>
 <script src="js/layout/search.js"></script>

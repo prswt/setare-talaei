@@ -1,40 +1,46 @@
 /* Room visualizer: sample room, the customer's own photo, and the size finder. */
 (function (App) {
   'use strict';
-  const { $, $$, fa, byId, reduced, toEn, rugOpts, hydrate, rugImgHTML, seg, filters, recommend } = App;
+  const DPR = () => App.DPR;
+  const { $, $$, fa, esc, byId, PAL, reduced, toEn, rugOpts, hydrate, rugImgHTML, seg, filters, recommend, toast } = App;
   // owned by other components; looked up when called, so load order never matters
   const openProduct = (...a) => App.openProduct(...a);
   const renderShop = (...a) => App.renderShop(...a);
 
-  const room = { pid: 'st100', size: 2, mode: 'demo', ph: { x: 0, y: 0 } };
-  const roomList = ['st100', 'st101', 'st102', 'st103', 'st104', 'st106', 'st107', 'st112', 'st114', 'st116'].map((id) => byId[id]);
-  function roomPick(id, size) {
-    const p = byId[id];
+  // the product, size and colour shown in the room; "buy" opens exactly this option
+  const room = { pid: 'st100', size: 2, pal: null, mode: 'demo', ph: { x: 0, y: 0 } };
+  let roomList = [];   // filled once the catalogue has loaded
+  function roomPick(id, size, pal) {
+    const p = byId[id]; if (!p) return;
     if (!roomList.includes(p)) roomList.unshift(p);
-    room.pid = id; room.size = size != null ? size : p.defaultSize;
+    room.pid = id;
+    room.size = Number.isInteger(size) && p.sizes[size] ? size : p.defaultSize;
+    room.pal = p.colors.includes(pal) ? pal : p.palette;
     renderRoomPanel(); placeRug();
   }
   function renderRoomPanel() {
     const box = $('#room-rugs');
-    box.innerHTML = roomList.slice(0, 10).map((p) => `<button type="button" data-rp="${p.id}" class="${p.id === room.pid ? 'is-on' : ''}" aria-label="${p.title}">${rugImgHTML(p, 40)}</button>`).join('');
+    box.innerHTML = roomList.slice(0, 10).map((p) => `<button type="button" data-rp="${esc(p.id)}" class="${p.id === room.pid ? 'is-on' : ''}" aria-pressed="${p.id === room.pid}" aria-label="${esc(p.title)}">${rugImgHTML(p, 40)}</button>`).join('');
     hydrate(box);
     $$('button', box).forEach((b) => b.addEventListener('click', () => roomPick(b.dataset.rp)));
     const p = byId[room.pid];
     const sz = $('#room-sizes');
-    sz.innerHTML = p.sizes.map((s, i) => `<button type="button" data-rs="${i}" class="${i === room.size ? 'is-on' : ''}">${s.label}</button>`).join('');
+    sz.innerHTML = p.sizes.map((s, i) => `<button type="button" data-rs="${i}" class="${i === room.size ? 'is-on' : ''}" aria-pressed="${i === room.size}">${esc(s.label)}</button>`).join('');
     $$('button', sz).forEach((b) => b.addEventListener('click', () => { room.size = +b.dataset.rs; renderRoomPanel(); placeRug(); }));
   }
   function placeRug() {
     const p = byId[room.pid], s = p.sizes[room.size];
-    const src = window.Loom.rugURL(rugOpts(p, 300));
+    // The image follows the chosen option's real width × length (plus the fringe the loom draws at both
+    // ends: 6% of the width each), so a 200×300 and a 250×350 look as different as they are.
+    const fringe = 0.12, aspect = s.l / s.w + fringe;
+    const src = window.Loom.rugURL(rugOpts(p, 300, room.pal, { height: Math.round(300 * DPR() * aspect) }));
     const stage = $('#room-stage');
     const img = $('#scene-rug');
-    img.src = src;
+    img.src = src; img.alt = `${p.title}، ${s.label}، ${PAL[room.pal].name}`;
     const Sw = stage.clientWidth;
     const m = Sw * 0.16; // pixels per metre at the back wall
-    const ratio = p.cat === 'kenare' ? 3.4 : 1.5;
     // the floor plane shares the wall's scale at the skirting line, so metres map straight to pixels
-    const bodyW = (s.w / 100) * m, imgH = bodyW * ratio;
+    const bodyW = (s.w / 100) * m, imgH = bodyW * aspect;
     const depthM = 0.4 + s.w / 100 / 2; // laid lengthwise, tucked just under the sofa's front legs
     img.style.setProperty('--rug-w', bodyW + 'px');
     img.style.setProperty('--rug-rot', '90deg');
@@ -85,21 +91,44 @@
 
   Object.assign(App, { applyPhoto, placeRug, renderRoomPanel, roomPick, setRoomMode, sizeFinder });
   App.init('room', () => {
+    roomList = ['st100', 'st101', 'st102', 'st103', 'st104', 'st106', 'st107', 'st112', 'st114', 'st116'].map((id) => byId[id]).filter(Boolean);
+    if (!byId[room.pid] && roomList[0]) room.pid = roomList[0].id;
+    room.pal = byId[room.pid].palette;
+    if (!byId[room.pid].sizes[room.size]) room.size = byId[room.pid].defaultSize;
     renderRoomPanel(); placeRug();
-    addEventListener('resize', placeRug);
+    let rz = 0;
+    addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(placeRug); });
     $$('#sofa-colors button').forEach((b) => b.addEventListener('click', () => { $$('#sofa-colors button').forEach((x) => x.classList.toggle('is-active', x === b)); $('#scene').style.setProperty('--sofa', b.dataset.sofa); }));
     $$('#floor-types button').forEach((b) => b.addEventListener('click', () => { $$('#floor-types button').forEach((x) => x.classList.toggle('is-on', x === b)); $('#floor').dataset.floor = b.dataset.floor; }));
     seg($('#room-tabs'), (b) => setRoomMode(b.dataset.room));
-    $('#room-buy').addEventListener('click', () => openProduct(room.pid, { size: room.size }));
+    $('#room-buy').addEventListener('click', () => openProduct(room.pid, { size: room.size, palette: room.pal }));
     // window sky
     const ws = $('#window-sky'), wc = ws.getContext('2d');
     const g = wc.createLinearGradient(0, 0, 0, 150); g.addColorStop(0, '#060a22'); g.addColorStop(1, '#2a2b52'); wc.fillStyle = g; wc.fillRect(0, 0, 220, 150);
     for (let i = 0; i < 90; i++) { wc.fillStyle = `rgba(255,248,230,${Math.random() * 0.8 + 0.2})`; wc.fillRect(Math.random() * 220, Math.random() * 110, Math.random() < 0.1 ? 2 : 1, Math.random() < 0.1 ? 2 : 1); }
     wc.fillStyle = '#16121f'; wc.beginPath(); wc.moveTo(0, 150); wc.quadraticCurveTo(60, 105, 120, 128); wc.quadraticCurveTo(170, 140, 220, 112); wc.lineTo(220, 150); wc.fill();
     // photo mode
-    const onFile = (f) => { if (!f) return; $('#photo-bg').src = URL.createObjectURL(f); $('#photo-empty').hidden = true; $('#photo-rug').hidden = false; applyPhoto(); };
-    $('#photo-input').addEventListener('change', (e) => onFile(e.target.files[0]));
-    $('#photo-input-2').addEventListener('change', (e) => { onFile(e.target.files[0]); });
+    // the visitor's own photo: images only, at most 15 MB; the previous object URL is released each time
+    const MAX = 15 * 1024 * 1024, TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/gif'];
+    const bg = $('#photo-bg');
+    let photoURL = null;
+    const release = () => { if (photoURL) { URL.revokeObjectURL(photoURL); photoURL = null; } };
+    const showEmpty = () => { $('#photo-empty').hidden = false; $('#photo-rug').hidden = true; bg.removeAttribute('src'); };
+    bg.addEventListener('load', () => { $('#photo-empty').hidden = true; $('#photo-rug').hidden = false; applyPhoto(); });
+    bg.addEventListener('error', () => { if (!photoURL) return; release(); showEmpty(); toast('این عکس باز نشد. یک عکس JPG یا PNG دیگر امتحان کنید.', 'close'); });
+    const onFile = (input) => {
+      const f = input.files && input.files[0];
+      input.value = '';   // choosing the same file again still fires "change"
+      if (!f) return;
+      if (!TYPES.includes(f.type) && !/^image\//.test(f.type)) { toast('فقط عکس (JPG، PNG یا WebP) را می‌شود گذاشت.', 'close'); return; }
+      if (f.size > MAX) { toast('عکس بزرگ‌تر از ۱۵ مگابایت است. عکس کوچک‌تری انتخاب کنید.', 'close'); return; }
+      release();
+      photoURL = URL.createObjectURL(f);
+      bg.src = photoURL;
+    };
+    $('#photo-input').addEventListener('change', (e) => onFile(e.target));
+    $('#photo-input-2').addEventListener('change', (e) => onFile(e.target));
+    addEventListener('pagehide', release);
     ['ph-scale', 'ph-tilt', 'ph-rot'].forEach((id) => $('#' + id).addEventListener('input', applyPhoto));
     const pr = $('#photo-rug');
     let drag = null;

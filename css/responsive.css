@@ -3,8 +3,8 @@
   .nav__cats { display: none; }
   .nav__search { max-width: none; }
   .room__layout { grid-template-columns: 1fr; }
-  .room__rugs { grid-template-columns: repeat(10, 1fr); }
-  .pd { grid-template-columns: 1fr; }
+  .room__rugs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .pd { grid-template-columns: minmax(0, 1fr); }
   .pd__gallery { border-radius: var(--r-l) var(--r-l) 0 0; position: relative; height: auto; }
   .co { grid-template-columns: 1fr; }
   .footer__in { grid-template-columns: 1fr; }
@@ -48,7 +48,7 @@
   .density__facts { gap: 20px; }
   .density__facts dd { font-size: 32px; }
   .room__stage { aspect-ratio: 4 / 3.6; }
-  .room__rugs { grid-template-columns: repeat(5, 1fr); }
+  .room__rugs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .chat--inline { height: 520px; }
   .msg-cards { grid-template-columns: repeat(3, 1fr); }
   .tiers { grid-template-columns: 1fr; }

@@ -1,0 +1,20 @@
+/* Loading, error, notice and demo-label states shared by every form and overlay. */
+.spinner--inline { display: inline-block; width: 16px; height: 16px; border-width: 2px; vertical-align: -3px; border-color: currentColor; border-top-color: transparent; opacity: .8; }
+.btn[aria-busy=true] { cursor: progress; gap: 8px; }
+.loading-line { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: 14px; padding: 12px 0; }
+.grid .loading-line { justify-content: center; }
+.form-error { color: #a2302a; font-size: 14px; line-height: 1.6; margin: 4px 0 8px; }
+.form-error + .btn { margin-bottom: 8px; }
+.field [aria-invalid=true] { border-color: #a2302a; }
+.field small:not(:empty), #auth-err:not([hidden]) { color: #a2302a; }
+.coupon-err { color: #a2302a; font-size: 13px; margin-top: -4px; }
+.muted { color: var(--ink-2); }
+.demo-code { font-size: 13px; color: var(--ink-2); background: var(--sand); border-radius: 10px; padding: 8px 12px; margin: 4px 0 8px; }
+.notice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; margin-bottom: 14px; font-size: 14px; line-height: 1.7; }
+.notice p { flex: 1 1 220px; margin: 0; }
+.notice--warn { background: #fbeee0; border: 1px solid #e9c9a3; color: #6b3d12; }
+.notice--info { background: var(--sand); border: 1px solid var(--line); color: var(--ink-2); }
+.pay-opt.is-disabled { opacity: .55; cursor: not-allowed; }
+.post[role=button] { cursor: pointer; }
+.post:focus-visible, .pcard__img:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 3px; }
+#news-err .form-error { color: #ffb4a8; }

@@ -51,8 +51,8 @@
 .room__panel { border-radius: var(--r-l); padding: 20px; display: flex; flex-direction: column; gap: 18px; }
 .room__group[hidden], .room__actions[hidden] { display: none; }
 .room__label { font-size: 13px; color: rgba(239,231,216,.65); margin-bottom: 8px; }
-.room__rugs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.room__rugs button { aspect-ratio: 2 / 3; border-radius: 10px; padding: 4px; background: rgba(255,255,255,.04); border: 1px solid transparent; transition: border-color .2s, background-color .2s; }
+.room__rugs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.room__rugs button { min-width: 0; aspect-ratio: 2 / 3; border-radius: 10px; padding: 4px; background: rgba(255,255,255,.04); border: 1px solid transparent; transition: border-color .2s, background-color .2s; }
 .room__rugs button.is-on { border-color: var(--gold); background: rgba(212,168,75,.12); }
 .room__rugs img { width: 100%; height: 100%; object-fit: contain; }
 .room__actions { display: grid; gap: 8px; margin-top: auto; }

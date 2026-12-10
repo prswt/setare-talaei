@@ -9,7 +9,7 @@ Prototype storefront for the Setare Talaei rug brand (فرش، کناره، پا
 - **AI advisor** (rule-based demo), mobile + OTP login, checkout with gateway / wallet / split / اسنپ‌پی / دی‌جی‌پی.
 - **Account:** wallet, gift cards, returns to wallet, loyalty club. **Admin panel demo:** `admin.html`.
 
-All rug images are generated procedurally in `js/rugs.js`. Prices, reviews and payments are demo data.
+All rug images are generated procedurally in `js/rugs.js`. Prices, reviews and payments are demo data: there is no real backend, SMS or payment. A mock server in the browser (`js/services/mock-backend.js`) stands in for the API described in [`docs/api-contract.md`](docs/api-contract.md), and every simulated success on the page says «نمایشی».
 
 ## How the code is organised
 
@@ -31,13 +31,19 @@ js/                   engines, loaded first
   rugs.js             the procedural rug loom (window.Loom)
   data.js             catalogue: products, sizes, prices (window.ST)
   sky.js              night-desert hero renderer and star-rug constellation (window.SetareHero)
-js/core/app.js        the shared App namespace: helpers, saved state, toasts, rug images, filters, size table
-js/core/overlays.js   open/close for every modal and drawer, plus data-open / data-close / data-go buttons
+js/core/app.js        the shared App namespace: helpers, esc(), normalize() for search, filter matching, toasts, rug images
+js/services/
+  mock-backend.js     in-browser stand-in for the API (accounts, OTP, prices, stock, orders, payments); failure scenarios
+  api.js              App.api: the only way components reach "the server"; swap its transport for fetch to go live
+js/core/store.js      who is signed in; per-account cart / wishlist / compare; validation and migration of saved data
+js/core/overlays.js   layers: focus trap, inert background, Escape, focus return; data-open / data-close / data-go
 js/components/        product-card.js
 js/layout/            search.js, footer.js
 js/sections/          hero, countdown, promo, rails, shop, density, room, advisor, club, journal
 js/overlays/          product-sheet, cart, compare, auth, checkout, account, popups
-js/main.js            starts every component, in a fixed order; loaded last
+js/main.js            loads the catalogue and saved state, then starts every component in a fixed order; loaded last
+tests/                index.html + tests.js (browser test suite), run-headless.sh
+docs/api-contract.md  backend routes, errors, IDs, idempotency, and open decisions
 ```
 
 **Adding a component:** create its CSS under the right folder and add it to `css/main.css`; create its JS as
@@ -52,7 +58,7 @@ js/main.js            starts every component, in a fixed order; loaded last
 })(window.App);
 ```
 
-then add a `<script>` tag before `js/main.js` and its name to the list in `js/main.js`. Component files only define things; nothing runs until `main.js` calls the inits, so the order of `<script>` tags between `core` and `main.js` doesn't matter.
+then add a `<script>` tag before `js/main.js` and its name to one of the two lists in `js/main.js` (the first starts at once; `NEED_CATALOGUE` waits for the products and saved state). Component files only define things; nothing runs until `main.js` calls the inits, so the order of `<script>` tags between `core` and `main.js` doesn't matter.
 
 ## Run locally
 
@@ -63,3 +69,15 @@ ruby -run -e httpd . -p 8780
 ```
 
 Then open http://localhost:8780.
+
+## Tests
+
+Open http://localhost:8780/tests/ to run the suite in the browser (it drives the real site in a frame against the
+mock backend), or run it headless with Chrome:
+
+```bash
+sh tests/run-headless.sh
+```
+
+To see a failure on the live page, add a scenario to the URL, for example `/?mock=payment:failed-once` or
+`/?mock=slow:all`. The list is at the end of `docs/api-contract.md`.

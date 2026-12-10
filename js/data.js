@@ -128,7 +128,8 @@
     return { design: p.design, palette: palette || p.palette, seed: p.seed, width: W, height: H, kind: p.kind, vintage: p.vintage };
   }
 
-  const PROVINCES = ['تهران', 'اصفهان', 'خراسان رضوی', 'فارس', 'آذربایجان شرقی', 'خوزستان', 'مازندران', 'گیلان', 'البرز', 'کرمان', 'یزد', 'قم'];
+  // all 31 provinces
+  const PROVINCES = ['آذربایجان شرقی', 'آذربایجان غربی', 'اردبیل', 'اصفهان', 'البرز', 'ایلام', 'بوشهر', 'تهران', 'چهارمحال و بختیاری', 'خراسان جنوبی', 'خراسان رضوی', 'خراسان شمالی', 'خوزستان', 'زنجان', 'سمنان', 'سیستان و بلوچستان', 'فارس', 'قزوین', 'قم', 'کردستان', 'کرمان', 'کرمانشاه', 'کهگیلویه و بویراحمد', 'گلستان', 'گیلان', 'لرستان', 'مازندران', 'مرکزی', 'هرمزگان', 'همدان', 'یزد'];
 
   global.ST = { fa: fa, toman: toman, CATS: CATS, DESIGNS: DESIGNS, SHANEH: SHANEH, SIZES: SIZES, products: products, imgOpts: imgOpts, PROVINCES: PROVINCES };
 })(window);

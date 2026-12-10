@@ -1,7 +1,7 @@
 /* Rug advisor chat (rule-based demo): sizes, colours, budget, shipping, care; inline and floating panel. */
 (function (App) {
   'use strict';
-  const { $, $$, fa, toman, products, PAL, reduced, toEn, icon, hydrate, rugImgHTML, STD, STD_LABEL, STD_NICK, recommend } = App;
+  const { $, $$, fa, esc, toman, products, PAL, reduced, toEn, normalize, icon, hydrate, rugImgHTML, STD, STD_LABEL, STD_NICK, recommend } = App;
   // owned by other components; looked up when called, so load order never matters
   const close = (...a) => App.close(...a);
   const open = (...a) => App.open(...a);
@@ -20,13 +20,14 @@
   ];
   const WANT = [[/سرمه/, 'sormei'], [/لاکی|قرمز|زرشکی/, 'laki'], [/کرم|روشن/, 'kerem'], [/فیلی|طوسی|خاکستری/, 'fili'], [/سبز|یشمی/, 'yashmi'], [/آبی|فیروزه/, 'abi'], [/قهوه|گردویی/, 'gerdooi']];
   function advise(raw) {
-    const q = toEn(raw).replace(/ي/g, 'ی').replace(/ك/g, 'ک');
-    const has = (re) => re.test(q);
+    // same digits / ی / ک rules as search; the plain form is kept too so phrases written with a half-space still match
+    const q = normalize(raw), plain = toEn(raw).replace(/[يى]/g, 'ی').replace(/ك/g, 'ک');
+    const has = (re) => re.test(q) || re.test(plain);
     const out = { text: '', cards: [], chips: [] };
     if (has(/^(سلام|درود|hi|hello)/i) && q.length < 14) { out.text = 'سلام! بگویید فرش را برای کجا می‌خواهید؛ مثلاً «پذیرایی ۲۰ متری با مبل کرم». ابعاد و رنگ هماهنگ را پیشنهاد می‌دهم.'; out.chips = ['پذیرایی ۱۲ متری با مبل طوسی', 'کناره برای راهرو', 'خرید اقساطی چطوره؟']; return out; }
     if (has(/قسط|اقساط|اسنپ|دیجی|دی جی/)) { out.text = 'بله، با <strong>اسنپ‌پی</strong> و <strong>دی‌جی‌پی</strong> می‌توانید چهار قسطی بخرید: قسط اول هنگام خرید و سه قسط بعدی ماهانه، بدون ضامن. در صفحه پرداخت گزینه‌اش را می‌بینید.'; out.chips = ['هزینه ارسال چقدره؟', 'فرش ۶ متری سرمه‌ای']; return out; }
-    if (has(/ارسال|پست|تحویل|کی میرسه|کی می‌رسه|پیک/)) { out.text = 'تهران و کرج با پیک ویژه فردا می‌رسد. شهرهای دیگر با پست پیشتاز ۲ تا ۴ روز کاری. ارسال اولین سفارش و همه خریدهای بالای ۵ میلیون تومان رایگان است و هر مرحله پیامک می‌شود.'; out.chips = ['شرایط مرجوعی', 'خرید اقساطی']; return out; }
-    if (has(/مرجوع|بازگشت|پس بدم|پس بفرستم|عوض/)) { out.text = 'تا <strong>هفت روز</strong> بعد از تحویل اگر فرش به دل‌تان ننشست، از حساب کاربری درخواست بازگشت بدهید. مبلغ همان لحظه به کیف پول‌تان برمی‌گردد و می‌توانید فرش دیگری بردارید یا برداشت کنید.'; return out; }
+    if (has(/ارسال|پست|تحویل|کی میرسه|کی می‌رسه|پیک/)) { out.text = 'تهران و کرج با پیک ویژه فردا می‌رسد. شهرهای دیگر با پست پیشتاز ۲ تا ۴ روز کاری. ارسال اولین سفارش و همه خریدهای بالای ۵ میلیون تومان رایگان است و هر مرحله را در حساب کاربری می‌بینید.'; out.chips = ['شرایط مرجوعی', 'خرید اقساطی']; return out; }
+    if (has(/مرجوع|بازگشت|پس بدم|پس بفرستم|عوض/)) { out.text = 'تا <strong>هفت روز</strong> بعد از تحویل اگر فرش به دل‌تان ننشست، از حساب کاربری درخواست بازگشت بدهید. پس از تأیید، مبلغ به کیف پول‌تان برمی‌گردد و می‌توانید با آن فرش دیگری بخرید.'; return out; }
     if (has(/شست|تمیز|لکه|نگهداری|جارو/)) { out.text = 'سه کار ساده: هفته‌ای یک بار جاروبرقی در جهت خواب پرز، لکه را فوری با دستمال سفید و آب ولرم «فشار دهید» (نمالید)، و سالی یک بار شست‌وشوی کارگاهی. روفرشی‌ها را هم می‌شود در ماشین لباسشویی با آب سرد شست.'; out.chips = ['روفرشی چیه؟', 'فرق شانه‌ها']; return out; }
     if (has(/روفرشی/)) { out.text = 'روفرشی یک رویه پارچه‌ای کش‌دار است که روی فرش قدیمی کشیده می‌شود و ظاهرش را نو می‌کند. قابل شست‌وشو با ماشین است و قیمتش کسری از فرش نو.'; out.cards = products.filter((p) => p.cat === 'rufarshi').slice(0, 3).map((p) => ({ p, size: 1 })); return out; }
     if (has(/شانه|تراکم/) && !has(/متر/)) { out.text = '<strong>شانه</strong> تعداد تارهای عرض فرش است و <strong>تراکم</strong> تعداد گره‌ها در طول. ۱۲۰۰ شانه (تراکم ۳۶۰۰) برای بیشتر خانه‌ها انتخاب متعادلی است؛ ۱۵۰۰ شانه (تراکم ۴۵۰۰) گره‌های ریزتر و نقش‌های دقیق‌تری دارد و کمی گران‌تر است. در بخش «شانه را با چشم خودتان ببینید» فرقش را می‌بینید.'; out.chips = ['فرش ۱۵۰۰ شانه پیشنهاد بده', 'فرش ۱۲۰۰ شانه زیر ۲۵ میلیون']; return out; }
@@ -114,18 +115,19 @@
     chats.push(c);
     return c;
   }
-  function addMsg(c, html, who) { const m = document.createElement('div'); m.className = `msg msg--${who}`; m.innerHTML = html; c.log.appendChild(m); c.log.scrollTop = c.log.scrollHeight; }
+  // the visitor's words are always text; only the advisor's own canned answers may carry <strong>
+  function addMsg(c, content, who) { const m = document.createElement('div'); m.className = `msg msg--${who}`; if (who === 'me') m.textContent = content; else m.innerHTML = content; c.log.appendChild(m); c.log.scrollTop = c.log.scrollHeight; }
   function bot(c, r, instant) {
     const show = () => {
       addMsg(c, r.text, 'bot');
       if (r.cards && r.cards.length) {
         const g = document.createElement('div'); g.className = 'msg-cards';
-        g.innerHTML = r.cards.map((x) => `<div class="mcard">${rugImgHTML(x.p, 70)}<b>${x.p.title}</b><span>${toman(x.p.finalPrice(x.size))} ت</span><button type="button" class="link" data-room-try="${x.p.id}" data-s="${x.size}">دیدن در فضا</button><button type="button" class="link" data-open-p="${x.p.id}" data-s="${x.size}">مشاهده</button></div>`).join('');
+        g.innerHTML = r.cards.map((x) => `<div class="mcard">${rugImgHTML(x.p, 70)}<b>${esc(x.p.title)}</b><span>${toman(x.p.finalPrice(x.size))} ت</span><button type="button" class="link" data-room-try="${esc(x.p.id)}" data-s="${x.size}">دیدن در فضا</button><button type="button" class="link" data-open-p="${esc(x.p.id)}" data-s="${x.size}">مشاهده</button></div>`).join('');
         c.log.appendChild(g); hydrate(g);
         $$('[data-room-try]', g).forEach((b) => b.addEventListener('click', () => { if (!$('#chat').hidden) close('chat'); roomPick(b.dataset.roomTry, +b.dataset.s); setRoomMode('demo'); $('#room').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }));
         $$('[data-open-p]', g).forEach((b) => b.addEventListener('click', () => openProduct(b.dataset.openP, { size: +b.dataset.s })));
       }
-      c.quick.innerHTML = (r.chips || []).map((t) => `<button type="button">${t}</button>`).join('');
+      c.quick.innerHTML = (r.chips || []).map((t) => `<button type="button">${esc(t)}</button>`).join('');
       $$('button', c.quick).forEach((b) => b.addEventListener('click', () => ask(c, b.textContent)));
       c.log.scrollTop = c.log.scrollHeight;
     };
@@ -134,7 +136,7 @@
     setTimeout(() => { t.remove(); show(); }, 650 + Math.random() * 500);
   }
   function ask(c, text) {
-    addMsg(c, text.replace(/</g, '&lt;'), 'me');
+    addMsg(c, text, 'me');
     c.quick.innerHTML = '';
     let r;
     if (/ارزان/.test(text) && c.last) { r = Object.assign({}, c.last); r = advise(c.lastQ + ' زیر ' + Math.max(3, Math.round(Math.min.apply(null, c.last.cards.map((x) => x.p.finalPrice(x.size))) / 1e6) - 1) + ' میلیون'); }
@@ -143,7 +145,7 @@
     bot(c, r);
   }
   let panelChat = null;
-  function openChat() { if (!panelChat) panelChat = mountChat($('#chat-panel-body'), false); open('chat'); setTimeout(() => panelChat.input.focus(), 100); }
+  function openChat(trigger) { if (!panelChat) panelChat = mountChat($('#chat-panel-body'), false); open('chat', { returnTo: trigger && trigger.nodeType ? trigger : undefined }); setTimeout(() => panelChat.input.focus(), 100); }
   let inlineChat = null;
   // used by the journal cards: open the floating advisor and ask it something
   function askInPanel(q) { openChat(); setTimeout(() => ask(panelChat, q), 300); }
